@@ -326,33 +326,33 @@ Próximas mejoras:
 
 Para garantizar el correcto funcionamiento del sistema de monitoreo de crecidas de ríos, se realizaron pruebas en distintas fases del desarrollo. Estas pruebas incluyeron la verificación de los sensores, la comunicación entre los dispositivos y la estabilidad del sistema.  
 
-### 🔍 **Pruebas de Sensores**  
+### **Pruebas de Sensores**  
 Se realizaron pruebas individuales para cada sensor con el objetivo de verificar su precisión y respuesta en diferentes condiciones ambientales y su correcta visualización dentro del dashboard web.  
 
-#### 📏 **Sensor Ultrasónico (HC-SR04) – Medición de Nivel de Agua**  
+#### **Sensor Ultrasónico (HC-SR04) – Medición de Nivel de Agua**  
 - Se probó con distintos niveles de agua en un recipiente, verificando la distancia medida y su correspondencia con la realidad.  
 - Se evaluó el comportamiento del sensor en diferentes ángulos. 
 
 
-#### 🌡️ **Sensor de Temperatura (TMP36GZ)**  
+#### **Sensor de Temperatura (TMP36GZ)**  
 - Se probó en entornos con temperaturas controladas y con cambios graduales de temperatura.   
 - Se validó la estabilidad de las lecturas en exposiciones prolongadas.  
 
-#### ☔ **Sensor de Lluvia**  
+#### **Sensor de Lluvia**  
 - Se evaluó la detección de humedad sobre la superficie del sensor.  
 - Se realizaron pruebas con diferentes niveles de agua sobre el sensor para analizar su tiempo de respuesta.  
 
-### 📡 **Pruebas de Comunicación y Dashboard Web**  
+### **Pruebas de Comunicación y Dashboard Web**  
 - **Conectividad WiFi:** Se realizaron pruebas con distintas redes WiFi para verificar la estabilidad de la conexión del ESP32.  
 - **WebSockets:** Se probó la actualización en tiempo real de los datos enviados desde los sensores hacia el dashboard web.  
 - **Interfaz Gráfica:** Se verificó la correcta visualización de las variables monitoreadas en diferentes dispositivos (PC, tablet, móvil).  
 
-### 🚨 **Pruebas del Sistema de Alertas**  
+### **Pruebas del Sistema de Alertas**  
 - Se probó la activación del **buzzer** y los **LEDs de alerta** en escenarios de riesgo simulados.  
 - Se verificó que las notificaciones se generaran correctamente en el dashboard web.  
 - Se evaluó el retardo en la activación de las alertas desde la detección hasta la notificación.  
 
-### 🏗️ **Pruebas en Escenarios Simulados**  
+### **Pruebas en Escenarios Simulados**  
 - Se utilizaron datos generados en el modo simulador para evaluar el comportamiento del sistema en diferentes escenarios de crecida.  
  
 
