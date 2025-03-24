@@ -20,6 +20,7 @@ El sensor de temperatura no solo complementa al sensor de lluvia, sino que tambi
 - **Diferenciar entre lluvias con alto o bajo impacto:** Una lluvia ligera en clima cálido puede evaporarse rápidamente, mientras que en clima frío se acumula en el suelo y en el río.  
 
 📌Aunque el sensor de lluvia proporciona datos directos sobre las precipitaciones, el sensor de temperatura permite interpretar mejor su impacto en el río, especialmente en climas fríos, donde la acumulación de agua y la escorrentía dependen en gran medida de la temperatura ambiente.  
+![imagen_temp](https://nicaraguainvestiga.com/wp-content/uploads/2024/05/calor-temperatura-lluvia-clima.jpg)
 
 ### **Motivación y Justificación**
 El monitoreo de ríos y cuerpos de agua es una necesidad crítica en muchas regiones propensas a inundaciones, desbordamientos y fenómenos climáticos extremos. La falta de sistemas de alerta temprana confiables puede generar pérdidas humanas y materiales significativas. Este proyecto nace de la necesidad de ofrecer una solución accesible y eficiente para la detección temprana de crecidas de ríos, proporcionando información en tiempo real a las autoridades y comunidades afectadas.
