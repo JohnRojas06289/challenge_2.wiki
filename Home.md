@@ -4,11 +4,33 @@
 ![Versión](https://img.shields.io/badge/Versión-1.0.0-blue)
 ![ESP32](https://img.shields.io/badge/ESP32-Compatible-green)
 
-Este proyecto implementa un sistema IoT para el monitoreo y detección temprana de crecidas en ríos, con notificación in situ y a través de un dashboard web. Forma parte del Challenge #2 del curso.
+![imagen_inicio](https://img.freepik.com/free-vector/raining-forest_1308-27711.jpg)
+
+## 📝 **Resumen General**
+
+Este proyecto implementa un sistema IoT para el monitoreo y detección temprana de crecidas en ríos, con notificación in situ y a través de un dashboard web.Para esto se creó un prototipo funcional, que a través del uso de una ESP-32 actuaria como microcontrolador central con un sistema embebido, junto a sensores tales tomo el TMP-36, HC-SR04 y actuadores como el buzar y una pantalla de visualización LCD que fueron usados como Challenge#1.
+
+**¿Qué relación existe entre la temperatura y su ayuda a la detección de precipitaciones?**
+## 🌡️ Importancia del Sensor de Temperatura en el Sistema  
+
+El sensor de temperatura no solo complementa al sensor de lluvia, sino que también permite predecir mejor el comportamiento de las crecidas al:  
+
+- **Determinar la saturación del suelo:** En temperaturas bajas, el suelo puede estar constantemente húmedo, reduciendo la capacidad de absorción.  
+- **Mejorar la precisión en las alertas:** Si la temperatura es baja y hay lluvias recurrentes, se pueden activar alertas tempranas ante el riesgo de crecidas.  
+- **Diferenciar entre lluvias con alto o bajo impacto:** Una lluvia ligera en clima cálido puede evaporarse rápidamente, mientras que en clima frío se acumula en el suelo y en el río.  
+
+📌Aunque el sensor de lluvia proporciona datos directos sobre las precipitaciones, el sensor de temperatura permite interpretar mejor su impacto en el río, especialmente en climas fríos, donde la acumulación de agua y la escorrentía dependen en gran medida de la temperatura ambiente.  
+
+### **Motivación y Justificación**
+El monitoreo de ríos y cuerpos de agua es una necesidad crítica en muchas regiones propensas a inundaciones, desbordamientos y fenómenos climáticos extremos. La falta de sistemas de alerta temprana confiables puede generar pérdidas humanas y materiales significativas. Este proyecto nace de la necesidad de ofrecer una solución accesible y eficiente para la detección temprana de crecidas de ríos, proporcionando información en tiempo real a las autoridades y comunidades afectadas.
+
+El desarrollo de un sistema basado en IoT con ESP32 permite la integración de sensores de bajo costo para medir variables ambientales relevantes, como el nivel del agua, la temperatura y la humedad. Además, la conectividad inalámbrica de este microcontrolador posibilita la transmisión de datos en tiempo real a un panel de monitoreo web, facilitando la toma de decisiones oportunas.
+
 
 ## 📋 Contenido
-
+- [Resumen general](#Resumen-General)
 - [Descripción](#descripción)
+- [Solución propuesta](#solución-propuesta)
 - [Estructura del Proyecto](#estructura-del-proyecto)
 - [Requisitos](#requisitos)
 - [Guía de Instalación](#guía-de-instalación)
@@ -21,6 +43,123 @@ Este proyecto implementa un sistema IoT para el monitoreo y detección temprana 
 ## 📝 Descripción
 
 El sistema está diseñado para monitorizar en tiempo real las variables físicas que indican posibles crecidas en ríos. Utiliza sensores para medir la distancia (nivel del agua), temperatura y otros parámetros. Los datos se muestran en un tablero de control web, donde las autoridades pueden visualizar el estado actual y un histórico de las variables, así como recibir notificaciones y desactivar alarmas.
+
+## ⚙️ **Solución Propuesta**
+
+### **Restricciones de Diseño**
+- **Técnicas:** _(limitaciones del ESP32, consumo de energía, precisión de sensores)_
+- **Económicas:** _(costos de componentes, presupuesto)_
+- **Regulatorias:** _(normativas sobre monitoreo ambiental)_
+- **Espacio:** _(tamaño del hardware)_
+- **Escalabilidad:** _(El servidor web debe manejar múltiples solicitudes simultáneas sin afectar el rendimiento.)_
+- **Temporales:** _(restricciones de tiempo en desarrollo)_
+
+### **Arquitectura del Sistema**
+```mermaid
+graph TD;
+    Usuario -->|Accede a| Dashboard_Web;
+    Dashboard_Web -->|Consulta datos| Servidor_Web_ESP32;
+    Servidor_Web_ESP32 -->|Obtiene datos de| Sensores;
+    Sensores -->|Mide nivel de agua| sensor_ultrasónico;
+    Sensores -->|Mide temperatura| sensor_temperatura;
+    Sensores -->|Mide lluvia| sensor_de_lluvia ;
+    Servidor_Web_ESP32 -->|Envia alertas| Notificaciones;
+    Notificaciones -->|Activa| Buzzer;
+    Notificaciones -->|Activa| LED;
+    Notificaciones -->|Muestra mensaje en| LCD;
+
+    style Dashboard_Web fill:#f9f,stroke:#333,stroke-width:2px;
+    style Servidor_Web_ESP32 fill:#9ff,stroke:#333,stroke-width:2px;
+    style Sensores fill:#ff9,stroke:#333,stroke-width:2px;
+    style Notificaciones fill:#f99,stroke:#333,stroke-width:2px;
+    style sensor_ultrasónico fill:#ff0,stroke:#333,stroke-width:2px;
+    style sensor_temperatura fill:#ff0,stroke:#333,stroke-width:2px;
+    style sensor_de_lluvia fill:#ff0,stroke:#333,stroke-width:2px;
+```
+### 🔹 Explicación  
+Este diagrama muestra el **flujo de datos en el sistema**:  
+- **Los usuarios** acceden al **Dashboard Web**.  
+- **El dashboard** consulta datos al **ESP32**.  
+- **El ESP32** recibe información de los **sensores**, midiendo **nivel del agua y temperatura**.  
+- **Si detecta un nivel crítico**, activa **notificaciones y alertas** en **buzzer, LEDs y LCD**.  
+
+### **Desarrollo Teórico Modular**
+- **Diagramas general del sistema y módulos**
+
+```mermaid
+classDiagram
+    class ESP32 {
+        +void leerSensores()
+        +void procesarDatos()
+        +void enviarDatosServidor()
+        +void activarAlarma()
+    }
+
+    class SensorUltrasonico {
+        +int obtenerDistancia()
+    }
+
+    class SensorTemperatura {
+        +float obtenerTemperatura()
+    }
+    class Sensordelluvia {
+        +float obtenerLluvia()
+    }
+
+    class ServidorWeb {
+        +void recibirDatos()
+        +void mostrarDashboard()
+        +void almacenarHistorico()
+    }
+
+    class Usuario {
+        +visualizarDashboard()
+        +configurarAlertas()
+    }
+
+    ESP32 --> SensorUltrasonico
+    ESP32 --> SensorTemperatura
+    ESP32 --> ServidorWeb
+    ESP32 --> Sensordelluvia
+    ServidorWeb --> Usuario
+```
+- **Diagramas UML de los módulos**
+
+```mermaid
+classDiagram
+    class ServidorWeb {
+        +void recibirDatos()
+        +void actualizarDashboard()
+        +void almacenarHistorico()
+    }
+
+    class BaseDatos {
+        +void guardarDatos()
+        +void consultarHistorico()
+    }
+
+    class Usuario {
+        +visualizarDashboard()
+        +configurarAlertas()
+    }
+
+    ServidorWeb --> BaseDatos
+    ServidorWeb --> Usuario
+```
+
+- **Diagramas UML esquemático del Hardware **
+```mermaid
+graph TD;
+    ESP32 -->|GPIO 5| HC-SR04_Trigger;
+    ESP32 -->|GPIO 4| HC-SR04_Echo;
+    ESP32 -->|GPIO 34| TMP36;
+    ESP32 -->|GPIO 16| Buzzer;
+    ESP32 -->|GPIO 17| LED_Verde;
+    ESP32 -->|GPIO 18| LED_Amarillo;
+    ESP32 -->|GPIO 19| LED_Rojo;
+    ESP32 -->|I2C SDA| LCD;
+```
+---
 
 ## 📁 Estructura del Proyecto
 
@@ -180,11 +319,23 @@ Próximas mejoras:
 - ⬜ Alertas por correo electrónico/SMS
 - ⬜ Conexión con múltiples nodos sensores
 
+## 🧪 **Resultados y Análisis**
+
+### **Metodología de Pruebas**
+_(Explica cómo se probaron los sensores y el sistema)_
+
+### **Datos Recolectados y Análisis**
+_(Incluir gráficos o tablas con los resultados obtenidos)_
+
+### **Comparación entre Simulador y Hardware Real**
+_(Diferencias en resultados entre el simulador y el hardware)_
+
+---
 ## 👥 Contribuidores
 
-- [Nombre Apellido](mailto:email@example.com)
-- [Nombre Apellido](mailto:email@example.com)
-- [Nombre Apellido](mailto:email@example.com)
+- [Oscar David Vergara Moreno](oscarvemo@unisabana.edu.co)
+- [Santiago Gavilán Páez](santiagogapa@unisabana.edu.co)
+- [John Jairo Rojas Vergara](johnrove@unisabana.edu.co)
 
 ---
 
