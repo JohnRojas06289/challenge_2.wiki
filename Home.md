@@ -355,10 +355,6 @@ Se realizaron pruebas individuales para cada sensor con el objetivo de verificar
 ### **Pruebas en Escenarios Simulados**  
 - Se utilizaron datos generados en el modo simulador para evaluar el comportamiento del sistema en diferentes escenarios de crecida.  
  
-
-📌 **Conclusión:**  
-Las pruebas realizadas permitieron validar el funcionamiento del sistema y su capacidad de respuesta en situaciones críticas. Se identificaron posibles mejoras en la precisión de los sensores y en la optimización de la interfaz web para futuras versiones del proyecto. 
-
 ### **Datos Recolectados y Análisis**
 _(Incluir gráficos o tablas con los resultados obtenidos)_
 
