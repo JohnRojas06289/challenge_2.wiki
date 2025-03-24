@@ -358,8 +358,7 @@ Se realizaron pruebas individuales para cada sensor con el objetivo de verificar
 ### **Datos Recolectados y Análisis**
 _(Incluir gráficos o tablas con los resultados obtenidos)_
 
-### **Comparación entre Simulador y Hardware Real**
-_(Diferencias en resultados entre el simulador y el hardware)_
+
 
 ---
 
