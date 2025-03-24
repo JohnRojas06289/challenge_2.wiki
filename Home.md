@@ -332,6 +332,19 @@ _(Incluir gráficos o tablas con los resultados obtenidos)_
 _(Diferencias en resultados entre el simulador y el hardware)_
 
 ---
+
+## Autoevaluación del protocolo de pruebas
+
+--
+
+##Conclusiones
+
+--
+
+##CÓDIGO
+
+--
+
 ## 👥 Contribuidores
 
 - [Oscar David Vergara Moreno](oscarvemo@unisabana.edu.co)
