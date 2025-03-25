@@ -15,13 +15,32 @@ Este proyecto implementa un sistema IoT para el monitoreo y detección temprana 
 
 El sensor de temperatura no solo complementa al sensor de lluvia, sino que también permite predecir mejor el comportamiento de las crecidas al:  
 
-- **Determinar la saturación del suelo:** En temperaturas bajas, el suelo puede estar constantemente húmedo, reduciendo la capacidad de absorción.  
 - **Mejorar la precisión en las alertas:** Si la temperatura es baja y hay lluvias recurrentes, se pueden activar alertas tempranas ante el riesgo de crecidas.  
 - **Diferenciar entre lluvias con alto o bajo impacto:** Una lluvia ligera en clima cálido puede evaporarse rápidamente, mientras que en clima frío se acumula en el suelo y en el río.  
 
 📌Aunque el sensor de lluvia proporciona datos directos sobre las precipitaciones, el sensor de temperatura permite interpretar mejor su impacto en el río, especialmente en climas fríos, donde la acumulación de agua y la escorrentía dependen en gran medida de la temperatura ambiente.  
 ![imagen_temp](https://nicaraguainvestiga.com/wp-content/uploads/2024/05/calor-temperatura-lluvia-clima.jpg)
 
+# Correlación Temperatura-Precipitación
+
+## Rango de Temperaturas y Probabilidad de Lluvia
+
+Según análisis meteorológicos en la ciudad de Bogotá Colombia, se observa mayor probabilidad de precipitación en los siguientes rangos de temperatura:
+
+1. **Rango de 10°C a 14°C**
+   * Mayor frecuencia de precipitaciones
+   * Aproximadamente 60-70% de probabilidad de lluvia
+   * Típico de los períodos de transición entre estaciones
+
+2. **Rango de 14°C a 16°C**
+   * Alta probabilidad de lluvia
+   * Alrededor del 55-65% de precipitaciones
+   * Común durante los períodos de lluvias intermedias
+
+3. **Rango de 16°C a 18°C**
+   * Probabilidad moderada de lluvia
+   * Aproximadamente 40-50% de precipitaciones
+   * Característico de temporadas de transición
 ### **Motivación y Justificación**
 El monitoreo de ríos y cuerpos de agua es una necesidad crítica en muchas regiones propensas a inundaciones, desbordamientos y fenómenos climáticos extremos. La falta de sistemas de alerta temprana confiables puede generar pérdidas humanas y materiales significativas. Este proyecto nace de la necesidad de ofrecer una solución accesible y eficiente para la detección temprana de crecidas de ríos, proporcionando información en tiempo real a las autoridades y comunidades afectadas.
 
@@ -165,32 +184,24 @@ graph TD;
 ## 📁 Estructura del Proyecto
 
 ```
-proyecto-monitoreo-crecidas/
+challenge_2/
 │
-├── esp32/                          # Código para el ESP32
-│   ├── monitoreo_crecidas.ino      # Sketch principal para ESP32
-│   └── data/                       # Archivos para SPIFFS
-│       ├── index.html              # Página principal
-│       ├── historico.html          # Página de histórico
-│       └── WebPage/                # Recursos web
-│           ├── CSS/
-│           └── JS/
+├── main/                          # Código para el ESP32 en ESP-IDF
+│   ├── CMakeLists.txt              # Archivos de compilacion para CMake 
+│   └── challenge_2.c               # Main de C para la ESP32
+│   
+├── CMakeList.txt                  # Archivo auto generado por ESP-IDF
 │
-├── arduino/                        # Código para Arduino (respaldo)
-│   └── monitoreo_arduino.ino       # Sketch para Arduino
+├─ build/                          # Carpeta auto generado por ESP-IDF 
+│   └── .../                        # ...
 │
-├── simulador/                      # Simulador para pruebas sin hardware
-│   ├── server.js                   # Servidor de simulación
-│   ├── package.json                # Dependencias Node.js
-│   └── public/                     # Archivos públicos
-│       ├── index.html              # Dashboard simulado
-│       ├── historico.html          # Histórico simulado
-│       └── WebPage/                # Recursos web
-│           ├── CSS/
-│           └── JS/
-│
-├── docs/                           # Documentación
-└── README.md                       # Este archivo
+└─ spiffs/                         # Simulador para pruebas sin hardware
+   ├── server.js                    # Servidor de simulación
+   ├── package.json                 # Dependencias Node.js
+   ├── index.html                   # Index de la pagina web 
+   ├── historico.html               # Segunda pagina para revisión de historico
+   ├── CSS/
+   └── JS/
 ```
 
 ## 🔧 Requisitos
