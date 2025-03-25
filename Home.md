@@ -205,104 +205,139 @@ challenge_2/
 ```
 
 ## 🔧 Requisitos
+## Requisitos de Hardware
 
-### Para el modo hardware real:
-- ESP32
-- Sensor ultrasónico HC-SR04
-- Sensor de temperatura TMP36GZ
-- LCD I2C 16x2
-- LEDs (verde, amarillo, rojo)
-- Buzzer
-- Cables y protoboard
-- Arduino IDE con soporte para ESP32
+### Componentes
+- Placa de desarrollo ESP32  
+- Sensor de distancia ultrasónico (HC-SR04)  
+- Sensor de temperatura (TMP36GZ)  
+- Sensor de lluvia (analógico y digital)  
+- LEDs (Verde, Amarillo, Rojo)  
+- Zumbador (Buzzer)  
+- Protoboard y cables de conexión  
 
-### Para el modo simulador:
-- Node.js (v14 o superior)
-- npm (incluido con Node.js)
+### Especificaciones Recomendadas para ESP32
+- Procesador de doble núcleo  
+- Wi-Fi y Bluetooth habilitados  
+- Mínimo 4MB de memoria Flash  
+- Al menos 520KB de SRAM  
 
-## 🚀 Guía de Instalación
+## Requisitos de Software
 
-### Modo Simulador (sin hardware)
+### Entorno de Desarrollo
 
-Este modo permite probar el sistema sin necesidad de hardware físico, utilizando datos simulados.
+#### ESP-IDF (Espressif IoT Development Framework)
+- Versión: v5.1 o posterior  
 
-1. **Clonar el repositorio**
-   ```bash
-   git clone [URL_REPOSITORIO]
-   cd proyecto-monitoreo-crecidas/simulador
-   ```
+#### IDE Recomendado:
+- Visual Studio Code con PlatformIO  
+- O herramientas de línea de comandos de ESP-IDF  
 
-2. **Instalar dependencias**
-   ```bash
-   npm install
-   ```
+### Dependencias
+- FreeRTOS  
+- ESP SPIFFS  
+- ESP HTTP Server  
+- ADC Oneshot API  
 
-3. **Iniciar el simulador**
-   ```bash
-   npm start
-   ```
+## Guía de Instalación
 
-4. **Acceder al dashboard**
-   - Abre tu navegador y visita:
-     - Dashboard: http://localhost:3000
-     - Histórico: http://localhost:3000/historico
+### 1. Configuración del Entorno de Desarrollo
 
-5. **Controlar la simulación**
-   - En la terminal donde ejecutaste el servidor, puedes usar estos comandos:
-     - `distance X` - Establece la distancia a X cm
-     - `temp X` - Establece la temperatura a X °C
-     - `humidity X` - Establece la humedad a X %
-     - `scenario [normal|caution|warning|critical]` - Establece un escenario predefinido
-     - `help` - Muestra la ayuda
-     - `exit` - Detiene el servidor
+#### Opción 1: Configuración con ESP-IDF (Recomendada)
 
-### Modo Hardware Real (ESP32)
+```bash
+# Clonar el repositorio de ESP-IDF
+git clone --recursive https://github.com/espressif/esp-idf.git
+cd esp-idf
 
-1. **Configurar Arduino IDE para ESP32**
-   - Instalar el soporte para placas ESP32 en Arduino IDE
-   - Instalar las bibliotecas necesarias:
-     * ESP32
-     * ESPAsyncWebServer
-     * AsyncTCP
-     * ArduinoJson
-     * WebSocketsServer
-     * LiquidCrystal_I2C
-     * SPIFFS
+# Instalar herramientas de ESP-IDF
+./install.sh
 
-2. **Conexiones del hardware**
-   - Conectar los componentes según el esquema en `/docs/esquemas/conexiones_esp32.png`
-   - **Sensor HC-SR04**: 
-     * Trigger -> GPIO 5
-     * Echo -> GPIO 4
-   - **Sensor de temperatura**: Pin analógico 34
-   - **Buzzer**: GPIO 16
-   - **LEDs**:
-     * Verde (Normal) -> GPIO 17
-     * Amarillo (Warning) -> GPIO 18
-     * Rojo (Critical) -> GPIO 19
-   - **LCD I2C**:
-     * SDA -> GPIO 21
-     * SCL -> GPIO 22
+# Configurar variables de entorno
+. ./export.sh
+```
 
-3. **Cargar archivos al sistema de archivos SPIFFS**
-   - Copiar todos los archivos de la carpeta `/esp32/data/` a la carpeta de datos del proyecto Arduino
-   - Usar la herramienta ESP32 Sketch Data Upload para subir los archivos
+#### Opción 2: Configuración con PlatformIO
 
-4. **Configurar credenciales WiFi**
-   - Editar el archivo `monitoreo_crecidas.ino` y modificar:
-     ```cpp
-     const char* ssid = "TuRedWiFi";
-     const char* password = "TuContraseña";
-     ```
+1. Instalar PlatformIO en Visual Studio Code
+2. Crear un nuevo proyecto PlatformIO para ESP32
+3. Configurar `platformio.ini` con los parámetros adecuados para la placa ESP32
 
-5. **Cargar el sketch al ESP32**
-   - Compilar y subir el sketch `monitoreo_crecidas.ino` al ESP32
+### 2. Configuración del Proyecto
 
-6. **Acceder al dashboard**
-   - Conectarse a la misma red WiFi del ESP32
-   - Abrir un navegador y acceder a la IP mostrada en el monitor serial del ESP32
-   - Normalmente: http://[IP_ESP32]/
+#### Conexiones de Hardware
 
+| Componente | Pin ESP32 |
+|------------|----------|
+| Ultrasónico TRIG | GPIO 4 |
+| Ultrasónico ECHO | GPIO 2 |
+| Buzzer | GPIO 26 |
+| Sensor de lluvia (digital) | GPIO 32 |
+| Sensor de lluvia (analógico) | GPIO 34 |
+| Sensor de temperatura | GPIO 33 |
+
+#### Configuración de Wi-Fi
+
+Abrir la función `wifi_init_sta()` en el código fuente y reemplazar las credenciales Wi-Fi:
+
+```c
+wifi_config_t wifi_config = {
+    .sta = {
+        .ssid = "TU_SSID",
+        .password = "TU_CONTRASEÑA",
+    },
+};
+```
+
+### 3. Compilación y Carga del Firmware
+
+#### Compilar el Proyecto
+
+```bash
+# Ir al directorio del proyecto
+cd your_project_directory
+
+# Construir el proyecto
+idf.py build
+
+# Cargar en ESP32
+idf.py flash
+```
+
+### 4. Acceso a la Interfaz Web
+
+Después de flashear, el ESP32:
+1. Se conectará a la red Wi-Fi configurada
+2. Iniciará el servidor web
+3. Mostrará la dirección IP en el monitor serie
+
+Abrir un navegador web e ingresar la dirección IP del ESP32 para visualizar el panel de datos en tiempo real.
+
+## Solución de Problemas
+
+### Problemas Comunes
+- Verificar conexiones de pines  
+- Confirmar credenciales de Wi-Fi  
+- Revisar versiones de ESP-IDF y bibliotecas  
+- Asegurar estabilidad en la fuente de alimentación  
+
+### Depuración
+- Usar el monitor serie: `idf.py monitor`  
+- Revisar los logs con `ESP_LOGI` y `ESP_LOGE`  
+- Validar lecturas de sensores y conexiones  
+
+## Monitoreo de Desempeño
+
+### Uso de Recursos
+- RAM: Aproximadamente 40-50% de la memoria disponible  
+- CPU: Baja utilización (<10% típico)  
+- Red: Consumo mínimo de ancho de banda  
+
+### Precauciones de Seguridad
+- Usar niveles de voltaje adecuados  
+- Evitar cortocircuitos  
+- Desconectar la alimentación antes de modificar conexiones  
+- Implementar protección contra sobretensiones  
 ## ✨ Características
 
 - **Dashboard en tiempo real** con menú lateral y diseño responsive
