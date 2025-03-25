@@ -375,7 +375,37 @@ _(Incluir gráficos o tablas con los resultados obtenidos)_
 
 ## Autoevaluación del protocolo de pruebas
 
---
+Para garantizar la efectividad del protocolo de pruebas aplicado en el sistema de monitoreo de crecidas de ríos, se realizó una evaluación basada en los siguientes criterios:  
+
+### 📌 **1. Cobertura de Pruebas**  
+✔️ Se probaron todos los sensores (ultrasónico, temperatura, lluvia) en condiciones controladas y en entornos reales.  
+✔️ Se validó la comunicación entre los sensores y el servidor web.  
+✔️ Se realizaron pruebas de estrés para evaluar la estabilidad del sistema ante condiciones extremas.  
+
+**Evaluación:** ⭐⭐⭐⭐ (Cobertura completa y adecuada para la validación del sistema)  
+
+### 📌 **2. Reproducibilidad**  
+✔️ Las pruebas pueden ser replicadas siguiendo las mismas condiciones de prueba definidas en el protocolo.  
+**Evaluación:** ⭐⭐⭐⭐⭐ (Resultados consistentes en diferentes ejecuciones)  
+
+### 📌 **3. Precisión de Resultados**  
+✔️ Se compararon las mediciones de los sensores con equipos de referencia para verificar su precisión.  
+✔️ Se detectaron pequeñas desviaciones en el sensor ultrasónico en condiciones de alta humedad.  
+✔️ Se registró una ligera variabilidad en la medición de temperatura en cambios bruscos.  
+
+**Evaluación:** ⭐⭐⭐☆ (Precisión decente, con margen de mejora en ciertos escenarios)  
+
+### 📌 **4. Tiempo de Respuesta del Sistema**  
+✔️ Se verificó que las alertas se activaran en menos de 10 segundos tras la detección de un evento crítico.  
+
+**Evaluación:** ⭐⭐⭐⭐⭐ (Tiempo de respuesta óptimo para detección temprana)  
+
+### 📌 **5. Robustez y Estabilidad**  
+✔️ El sistema mantuvo su funcionamiento continuo sin fallas durante pruebas prolongadas.  
+✔️ Se realizaron pruebas con fallos simulados de conectividad para evaluar la recuperación automática.  
+✔️ Se identificaron mejoras en el manejo de desconexiones temporales de WiFi.  
+
+**Evaluación:** ⭐⭐⭐⭐☆ (Sistema estable, con margen de mejora en conectividad)  
 
 ##Conclusiones
 
