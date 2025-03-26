@@ -1261,6 +1261,9 @@ https://wokwi.com/projects/426079171919045633
 
 ## View de la página + output del histórico
 
+![imagen_dash](https://github.com/JohnRojas06289/challenge_2/blob/main/images/dash.jpeg)
+
+
 --
 
 # Desarrollado para la Universidad de La Sabana - Challenge #2 - 2025
