@@ -440,7 +440,58 @@ Para garantizar la efectividad del protocolo de pruebas aplicado en el sistema d
 
 **Evaluación:** ⭐⭐⭐⭐☆ (Sistema estable, con margen de mejora en conectividad)  
 
-## Conclusiones
+# Conclusiones 💯💯⚠️⚠️
+## Desafíos Técnicos Enfrentados
+
+El desarrollo del **Challenge #2** presentó una serie de retos significativos en la implementación de un sistema de monitoreo IoT con un servidor web embebido en la **ESP32**. Los principales desafíos se centraron en:
+
+## Complejidad de Conexión
+- Lograr una comunicación estable entre la **ESP32** y el servidor web embebido requirió múltiples iteraciones y ajustes de configuración.
+- La sincronización de los diferentes componentes (**sensores, WiFi, servidor web**) demostró ser más compleja de lo inicialmente anticipado.
+
+## Integración de Múltiples Sensores
+- La lectura simultánea de sensores (**ultrasónico, temperatura, lluvia**) presentó desafíos de sincronización y calibración.
+- Fue necesario implementar estrategias de **muestreo y filtrado** para obtener lecturas precisas y consistentes.
+
+## Gestión de Recursos
+- Optimizar el uso de **memoria y procesamiento** en un microcontrolador con recursos limitados fue un reto constante.
+- La implementación de tareas en **FreeRTOS** requirió un diseño cuidadoso para evitar cuellos de botella y latencias.
+
+---
+
+## Logros y Resultados
+A pesar de los desafíos, el proyecto logró implementar exitosamente:
+
+## Conectividad Integral
+- Se estableció una **conexión WiFi estable** y un servidor web completamente funcional.
+- El **dashboard web** muestra en tiempo real los datos de los sensores de manera simultánea y precisa.
+
+## Sistema de Monitoreo Completo
+- Implementación de un sistema de **alertas** basado en umbrales de los sensores.
+- Visualización en tiempo real de:
+  - **Distancia** medida por sensor ultrasónico.
+  - **Temperatura** ambiente.
+  - **Niveles de humedad** del sensor de lluvia.
+
+## Robustez del Sistema
+- Desarrollo de mecanismos de **manejo de errores y recuperación**.
+- Implementación de un sistema de **historial de datos** para seguimiento y análisis.
+
+---
+
+## Consideraciones Finales
+El **Challenge #2** representó un punto de inflexión en el desarrollo de sistemas IoT embebidos, demostrando que:
+- La **integración de múltiples componentes** requiere un enfoque sistemático y meticuloso.
+- La **flexibilidad y capacidad de adaptación** son cruciales en el desarrollo de sistemas embebidos.
+- Cada desafío superado representa una oportunidad de **aprendizaje y mejora continua**.
+
+## Lecciones Aprendidas
+- La importancia de una **planificación detallada** antes de la implementación.
+- La necesidad de **pruebas exhaustivas** en cada etapa del desarrollo.
+- El valor de la **persistencia y la resolución sistemática de problemas**.
+
+### 🏆 **Resultado Final**
+Un sistema de monitoreo IoT **funcional, robusto y escalable**, que supera las expectativas iniciales del **Challenge #2**.
 
 --
 
