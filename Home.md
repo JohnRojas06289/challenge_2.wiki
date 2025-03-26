@@ -60,6 +60,7 @@ El desarrollo de un sistema basado en IoT con ESP32 permite la integración de s
 - [Características](#características)
 - [Estado del Proyecto](#estado-del-proyecto)
 - [Contribuidores](#contribuidores)
+-[Anexos](#Anexos)
 
 ## 📝 Descripción
 
