@@ -1252,4 +1252,9 @@ Este código es un proyecto completo para ESP32 que implementa:
 
 ---
 
+## ANEXOS 
+### Simulación (imágen + url)
+
+--
+
 Desarrollado para la Universidad de La Sabana - Challenge #2 - 2025
