@@ -1263,6 +1263,8 @@ https://wokwi.com/projects/426079171919045633
 
 ![imagen_dash](https://github.com/JohnRojas06289/challenge_2/blob/main/images/dash.jpeg)
 
+![imagen_output_código](https://github.com/JohnRojas06289/challenge_2/blob/main/images/WhatsApp%20Image%202025-03-25%20at%2020.55.33.jpeg)
+
 
 --
 
