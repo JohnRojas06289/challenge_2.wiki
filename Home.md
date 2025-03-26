@@ -440,7 +440,7 @@ Para garantizar la efectividad del protocolo de pruebas aplicado en el sistema d
 
 **Evaluación:** ⭐⭐⭐⭐☆ (Sistema estable, con margen de mejora en conectividad)  
 
-# Conclusiones 💯💯⚠️⚠️
+# Conclusiones 
 ## Desafíos Técnicos Enfrentados
 
 El desarrollo del **Challenge #2** presentó una serie de retos significativos en la implementación de un sistema de monitoreo IoT con un servidor web embebido en la **ESP32**. Los principales desafíos se centraron en:
