@@ -6,6 +6,7 @@
 
 ![imagen_inicio](https://img.freepik.com/free-vector/raining-forest_1308-27711.jpg)
 
+
 ## 📝 **Resumen General**
 
 Este proyecto implementa un sistema IoT para el monitoreo y detección temprana de crecidas en ríos, con notificación in situ y a través de un dashboard web.Para esto se creó un prototipo funcional, que a través del uso de una ESP-32 actuaria como microcontrolador central con un sistema embebido, junto a sensores tales tomo el TMP-36, HC-SR04 y actuadores como el buzar y una pantalla de visualización LCD que fueron usados como Challenge#1.
@@ -1254,7 +1255,12 @@ Este código es un proyecto completo para ESP32 que implementa:
 
 ## ANEXOS 
 ### Simulación (imágen + url)
+![imagen_simulación](https://github.com/JohnRojas06289/challenge_2/blob/main/images/simulacio%CC%81n%20.jpeg)
+
+https://wokwi.com/projects/426079171919045633
+
+## View de la página + output del histórico
 
 --
 
-Desarrollado para la Universidad de La Sabana - Challenge #2 - 2025
+# Desarrollado para la Universidad de La Sabana - Challenge #2 - 2025
