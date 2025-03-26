@@ -1317,7 +1317,19 @@ https://wokwi.com/projects/426079171919045633
 
 ![imagen_output_código](https://github.com/JohnRojas06289/challenge_2/blob/main/images/WhatsApp%20Image%202025-03-25%20at%2020.55.33.jpeg)
 
+# 📜 Acta de Trabajo
 
+| Fase | Descripción |
+|------|------------|
+| **Inicio del Challenge #2** | Se da inicio a la planificación del proyecto. |
+| **Planificación** | Se decide utilizar la metodología **Waterfall (Cascada)**. |
+| **Trabajo colaborativo** | Se distribuyen tareas equitativamente entre los participantes. |
+| **Desarrollo del Código** | Implementación del código siguiendo las fases establecidas. |
+| **Contribución Equitativa** | **Oscar Vergara, John Rojas y Santiago Gavilán** participaron por igual en la codificación. |
+| **Optimización** | Se realizaron mejoras para garantizar el **desarrollo óptimo de la web**. |
+| **Revisión Final** | Se realizaron pruebas y ajustes finales antes de la entrega. |
+| **Entrega del Proyecto** | Se presentó el sistema completo y funcional. |
 --
+
 
 # Desarrollado para la Universidad de La Sabana - Challenge #2 - 2025
