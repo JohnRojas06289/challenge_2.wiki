@@ -1329,7 +1329,7 @@ https://wokwi.com/projects/426079171919045633
 | **Optimización** | Se realizaron mejoras para garantizar el **desarrollo óptimo de la web**. |
 | **Revisión Final** | Se realizaron pruebas y ajustes finales antes de la entrega. |
 | **Entrega del Proyecto** | Se presentó el sistema completo y funcional. |
-| **Duración del desarrollo ** | 2 semanas y mediad aproximadamente. |
+| **Duración del desarrollo** | 2 semanas y mediad aproximadamente. |
 
 
 
