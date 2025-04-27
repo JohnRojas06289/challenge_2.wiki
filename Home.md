@@ -9,7 +9,7 @@
 
 ## 📝 **Resumen General**
 
-Este proyecto implementa un sistema IoT para el monitoreo y detección temprana de crecidas en ríos, con notificación in situ y a través de un dashboard web.Para esto se creó un prototipo funcional, que a través del uso de una ESP-32 actuaria como microcontrolador central con un sistema embebido, junto a sensores tales tomo el TMP-36, HC-SR04 y actuadores como el buzar y una pantalla de visualización LCD que fueron usados como Challenge#1.
+Este proyecto implementa un sistema IoT para el monitoreo y detección temprana de crecidas en ríos, con notificación in situ y a través de un dashboard web.Para esto se creó un prototipo funcional, que a través del uso de una ESP-32 actuaria como microcontrolador central con un sistema embebido, junto a sensores tales tomo el TMP-36, HC-SR04 y actuadores como el buzer y una pantalla de visualización LCD que fueron usados como Challenge#1.
 
 **¿Qué relación existe entre la temperatura y su ayuda a la detección de precipitaciones?**
 ## 🌡️ Importancia del Sensor de Temperatura en el Sistema  
@@ -106,70 +106,7 @@ Este diagrama muestra el **flujo de datos en el sistema**:
 - **Si detecta un nivel crítico**, activa **notificaciones y alertas** en **buzzer, LEDs y LCD**.  
 
 ### **Desarrollo Teórico Modular**
-- **Diagramas general del sistema y módulos**
-
-```mermaid
-classDiagram
-    class ESP32 {
-        +void leerSensores()
-        +void procesarDatos()
-        +void enviarDatosServidor()
-        +void activarAlarma()
-    }
-
-    class SensorUltrasonico {
-        +int obtenerDistancia()
-    }
-
-    class SensorTemperatura {
-        +float obtenerTemperatura()
-    }
-    class Sensordelluvia {
-        +float obtenerLluvia()
-    }
-
-    class ServidorWeb {
-        +void recibirDatos()
-        +void mostrarDashboard()
-        +void almacenarHistorico()
-    }
-
-    class Usuario {
-        +visualizarDashboard()
-        +configurarAlertas()
-    }
-
-    ESP32 --> SensorUltrasonico
-    ESP32 --> SensorTemperatura
-    ESP32 --> ServidorWeb
-    ESP32 --> Sensordelluvia
-    ServidorWeb --> Usuario
-```
-- **Diagramas UML de los módulos**
-
-```mermaid
-classDiagram
-    class ServidorWeb {
-        +void recibirDatos()
-        +void actualizarDashboard()
-        +void almacenarHistorico()
-    }
-
-    class BaseDatos {
-        +void guardarDatos()
-        +void consultarHistorico()
-    }
-
-    class Usuario {
-        +visualizarDashboard()
-        +configurarAlertas()
-    }
-
-    ServidorWeb --> BaseDatos
-    ServidorWeb --> Usuario
-```
-
-- **Diagramas UML esquemático del Hardware **
+- **Diagramas esquemático del Hardware **
 ```mermaid
 graph TD;
     ESP32 -->|GPIO 5| HC-SR04_Trigger;
@@ -1317,19 +1254,45 @@ https://wokwi.com/projects/426079171919045633
 
 ![imagen_output_código](https://github.com/JohnRojas06289/challenge_2/blob/main/images/WhatsApp%20Image%202025-03-25%20at%2020.55.33.jpeg)
 
+
+# Implementación de Conexión en Nube para Sistema IoT de Monitoreo de Ríos
+
+## 1. Arquitectura de Conexión en Nube
+
+### La arquitectura del sistema para el Challenge 3 integra los siguientes componentes principales:
+
+- **ESP32** (Freenove Ultimate Starter Kit): Actúa como dispositivo IoT principal para captura de datos y servidor web embebido.
+- **Raspberry Pi**: Funciona como gateway/broker MQTT y gestor de base de datos.
+- **Ubidots**: Plataforma IoT en la nube para visualización y control remoto.
+
+
+![ubidots1](https://github.com/JohnRojas06289/challenge_2/blob/main/images/ubidots1.png)
+
+### Flujo de Datos
+
+1. El ESP32 captura datos de sensores (temperatura, nivel de agua) mediante ISRs (Rutinas de Servicio de Interrupción).
+2. Los datos son almacenados temporalmente en el ESP32 y se muestran en la pantalla LCD local.
+3. El ESP32 transmite los datos vía MQTT al broker (Raspberry Pi).
+4. La Raspberry Pi almacena los datos en una base de datos SQLite antes de enviarlos a Ubidots.
+5. Ubidots recibe los datos, los procesa y los muestra en el dashboard accesible vía web.
+6. Los usuarios pueden visualizar datos y controlar alarmas tanto desde el servidor web embebido como desde Ubidots.
+
+
+
+
 # 📜 Acta de Trabajo
 
 | Fase | Descripción |
 |------|------------|
-| **Inicio del Challenge #2** | Se da inicio a la planificación del proyecto. |
+| **Inicio del Challenge #3** | Se da inicio a la planificación del proyecto. |
 | **Planificación** | Se decide utilizar la metodología **Waterfall (Cascada)**. |
 | **Trabajo colaborativo** | Se distribuyen tareas equitativamente entre los participantes. |
-| **Desarrollo del Código** | Implementación del código siguiendo las fases establecidas. |
+| **Desarrollo del Código** | Se reutiliza el código del Challenge #2. |
 | **Contribución Equitativa** | **Oscar Vergara, John Rojas y Santiago Gavilán** participaron por igual en la codificación. |
 | **Optimización** | Se realizaron mejoras para garantizar el **desarrollo óptimo de la web**. |
+| **Conexión nube** | Se realizaron mejorasen el código para la conexión con el broker y Ubidots.|
 | **Revisión Final** | Se realizaron pruebas y ajustes finales antes de la entrega. |
-| **Entrega del Proyecto** | Se presentó el sistema completo y funcional. |
-| **Duración del desarrollo** | 2 semanas y mediad aproximadamente. |
+| **Duración del desarrollo** | trabajo equitativo de duración de 6hr aproximadamente ).|
 
 
 
