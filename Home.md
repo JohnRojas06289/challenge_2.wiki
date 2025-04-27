@@ -1287,6 +1287,140 @@ flowchart TD
     D --> E["Dashboard Web / Alarma de Control"]
 ```
 
+# 📡 Implementación de Comandos MQTT en el ESP32
+
+En esta sección se documenta el nuevo módulo que permite al ESP32 recibir comandos mediante MQTT, ejecutar acciones y devolver confirmaciones.
+
+---
+
+## ✍️ Código Implementado
+
+```bash
+// Handler de eventos MQTT
+static void mqtt_event_handler(void *handler_args, esp_event_base_t base, int32_t event_id, void *event_data)
+{
+    esp_mqtt_event_handle_t event = event_data;
+
+    switch (event->event_id) {
+        case MQTT_EVENT_CONNECTED:
+            ESP_LOGI(TAG, "MQTT conectado");
+            esp_mqtt_client_subscribe(mqtt_client, "river/commands", 0);
+            break;
+        case MQTT_EVENT_DISCONNECTED:
+            ESP_LOGI(TAG, "MQTT desconectado");
+            break;
+        case MQTT_EVENT_SUBSCRIBED:
+            ESP_LOGI(TAG, "MQTT suscrito");
+            break;
+        case MQTT_EVENT_UNSUBSCRIBED:
+            ESP_LOGI(TAG, "MQTT desuscrito");
+            break;
+        case MQTT_EVENT_PUBLISHED:
+            ESP_LOGI(TAG, "MQTT mensaje publicado");
+            break;
+        case MQTT_EVENT_DATA:
+            ESP_LOGI(TAG, "MQTT datos recibidos en tema: %.*s", event->topic_len, event->topic);
+            ESP_LOGI(TAG, "Mensaje: %.*s", event->data_len, event->data);
+
+            if (strncmp(event->topic, "river/commands", event->topic_len) == 0) {
+                process_command(event->data, event->data_len);
+            }
+            break;
+        case MQTT_EVENT_ERROR:
+            ESP_LOGI(TAG, "MQTT error");
+            break;
+        default:
+            ESP_LOGI(TAG, "Otro evento MQTT: %d", event->event_id);
+            break;
+    }
+}
+
+// Función para procesar comandos recibidos
+void process_command(const char* command, int len) {
+    char command_copy[128];
+    if (len >= sizeof(command_copy)) {
+        len = sizeof(command_copy) - 1;
+    }
+
+    memcpy(command_copy, command, len);
+    command_copy[len] = '\0';
+
+    if (strstr(command_copy, "alarma_off") != NULL) {
+        current_data.alarm_active = false;
+        gpio_set_level(BUZZER_PIN, 0);
+        ESP_LOGI(TAG, "Alarma desactivada por comando MQTT");
+
+        esp_mqtt_client_publish(mqtt_client, "river/status",
+                              "{\"command\":\"alarma_off\",\"status\":\"success\"}", 0, 1, 0);
+    }
+    else if (strstr(command_copy, "alarma_on") != NULL) {
+        current_data.alarm_active = true;
+        ESP_LOGI(TAG, "Alarma activada por comando MQTT");
+
+        update_system_status();
+
+        esp_mqtt_client_publish(mqtt_client, "river/status",
+                              "{\"command\":\"alarma_on\",\"status\":\"success\"}", 0, 1, 0);
+    }
+    else if (strstr(command_copy, "get_data") != NULL) {
+        ESP_LOGI(TAG, "Solicitud de datos recibida");
+
+        char data_json[256];
+        snprintf(data_json, sizeof(data_json),
+                "{\"command\":\"get_data\",\"data\":{\"distance\":%.1f,\"temperature\":%.1f,\"humidity\":%.1f,\"status\":\"%s\",\"alarm_active\":%s}}",
+                current_data.distance, current_data.temperature,
+                current_data.humidity, current_data.status,
+                current_data.alarm_active ? "true" : "false");
+
+        esp_mqtt_client_publish(mqtt_client, "river/status", data_json, 0, 1, 0);
+    }
+}
+
+// Inicialización de MQTT
+static void mqtt_init(void)
+{
+    esp_mqtt_client_config_t mqtt_cfg = {
+        .broker = {
+            .address.uri = "mqtt://192.168.1.16",
+        },
+        .credentials = {
+            .username = "pi",
+            .authentication = {
+                .password = "123456789",
+            },
+            .client_id = "esp32_sensor",
+        }
+    };
+
+    mqtt_client = esp_mqtt_client_init(&mqtt_cfg);
+    esp_mqtt_client_register_event(mqtt_client, ESP_EVENT_ANY_ID, mqtt_event_handler, NULL);
+    esp_mqtt_client_start(mqtt_client);
+}
+```
+
+## 🧠 Explicación General
+
+El módulo implementa la comunicación bidireccional con un servidor MQTT (en este caso, un broker local en `192.168.1.16`).
+
+Cuando el ESP32 se conecta al broker, automáticamente se suscribe al tópico `river/commands`.  
+Si recibe un mensaje en este tópico, ejecuta la función `process_command()`.  
+Dependiendo del contenido del mensaje recibido, puede:
+
+- Apagar la alarma (`alarma_off`)
+- Encender la alarma (`alarma_on`)
+- Responder con los datos actuales (`get_data`)
+
+Cada vez que se procesa un comando, el ESP32 envía una confirmación al tópico `river/status`.
+
+---
+
+## 📋 Principales Funciones del Código
+
+| Función | Descripción |
+|:---|:---|
+| `mqtt_event_handler` | Maneja todos los eventos que genera la conexión MQTT (conexión, desconexión, datos recibidos, errores, etc.). |
+| `process_command` | Procesa los comandos que llegan al ESP32 y ejecuta acciones específicas: encender/apagar alarma o reportar datos. |
+| `mqtt_init` | Configura e inicia la conexión al servidor MQTT usando las credenciales y broker especificados. |
 
 
 # 📜 Acta de Trabajo
@@ -1301,7 +1435,7 @@ flowchart TD
 | **Optimización** | Se realizaron mejoras para garantizar el **desarrollo óptimo de la web**. |
 | **Conexión nube** | Se realizaron mejorasen el código para la conexión con el broker y Ubidots.|
 | **Revisión Final** | Se realizaron pruebas y ajustes finales antes de la entrega. |
-| **Duración del desarrollo** | trabajo equitativo de duración de 6hr aproximadamente ).|
+| **Duración del desarrollo** | trabajo equitativo de duración de 3 días aproximadamente.|
 
 
 
