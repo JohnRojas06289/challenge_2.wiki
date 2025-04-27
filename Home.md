@@ -1278,6 +1278,15 @@ https://wokwi.com/projects/426079171919045633
 6. Los usuarios pueden visualizar datos y controlar alarmas tanto desde el servidor web embebido como desde Ubidots.
 
 
+## Diagrama de Conexión en Nube para Sistema IoT
+```mermaid
+flowchart TD
+    A1[Sensores] --> B["ESP32 (Servidor Web y Cliente MQTT)"]
+    B --> C["Raspberry Pi (Broker MQTT y Base de Datos SQLite)"]
+    C --> D["Ubidots Cloud"]
+    D --> E["Dashboard Web / Alarma de Control"]
+```
+
 
 
 # 📜 Acta de Trabajo
